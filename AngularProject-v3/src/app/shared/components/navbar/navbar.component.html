@@ -1,0 +1,96 @@
+<header class="navbar-dark sticky top-0 z-40">
+  <nav class="max-w-screen-xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a routerLink="/" class="flex items-center gap-1">
+      <span class="font-display text-xl" style="color: var(--teal-400);">Shop</span>
+      <span class="font-display text-xl text-white">Verse</span>
+    </a>
+
+    <!-- Nav links -->
+    <div class="hidden md:flex items-center gap-1">
+      <a routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{exact: true}" class="nav-link text-sm px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors">Home</a>
+      <a routerLink="/favorites" routerLinkActive="nav-active" class="nav-link text-sm px-3 py-2 rounded-lg text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+        Favorites
+        @if (getFavCount() > 0) {
+          <span class="text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full text-white" style="background: #ef4444; font-size: 10px;">{{ getFavCount() }}</span>
+        }
+      </a>
+      @if (isAdmin()) {
+        <a routerLink="/admin" routerLinkActive="nav-active" class="nav-link text-sm px-3 py-2 rounded-lg transition-colors font-medium" style="color: var(--gold-400);">⚙ Admin</a>
+      }
+    </div>
+
+    <!-- Right icons -->
+    <div class="flex items-center gap-2">
+      <!-- Cart -->
+      <a routerLink="/cart" class="relative p-2 rounded-lg text-slate-400 hover:text-white transition-colors" style="background: rgba(45,212,191,0.06);">
+        <svg fill="currentColor" class="w-5 h-5" viewBox="0 0 576 512">
+          <path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/>
+        </svg>
+        @if (getCartCount() > 0) {
+          <span class="absolute -top-1 -right-1 text-xs font-bold w-4 h-4 flex items-center justify-center rounded-full text-white" style="background: var(--teal-500); font-size: 10px;">{{ getCartCount() }}</span>
+        }
+      </a>
+
+      <!-- Profile Settings Icon -->
+      @if (isLoggedIn()) {
+        <a routerLink="/profile" class="p-2 rounded-lg text-slate-400 hover:text-white transition-colors" style="background: rgba(45,212,191,0.06);" title="My Profile">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </a>
+      }
+
+      @if (isLoggedIn()) {
+        <!-- User menu -->
+        <div class="relative">
+          <button (click)="toggleMenu()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm transition-all" style="background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.15);">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background: var(--teal-600); color: white;">
+              {{ getUserInitial() }}
+            </div>
+            <span class="text-slate-300 hidden sm:block">{{ getUserName() }}</span>
+            @if (isAdmin()) { <span class="badge-admin hidden sm:inline">admin</span> }
+            <svg class="w-3 h-3 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          @if (isMenuOpen()) {
+            <div class="absolute right-0 mt-2 w-52 rounded-xl overflow-hidden animate-fade-in" style="background: var(--navy-800); border: 1px solid rgba(45,212,191,0.15); box-shadow: 0 16px 40px rgba(0,0,0,0.5);">
+              <div class="px-4 py-3 border-b" style="border-color: rgba(45,212,191,0.1);">
+                <p class="text-xs text-slate-500">Signed in as</p>
+                <p class="text-sm text-white font-medium truncate">{{ getUserEmail() }}</p>
+              </div>
+              <a routerLink="/favorites" (click)="closeMenu()" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Favorites
+                @if (getFavCount() > 0) {
+                  <span class="ml-auto text-xs font-bold px-1.5 rounded-full text-white" style="background: #ef4444;">{{ getFavCount() }}</span>
+                }
+              </a>
+              <a routerLink="/cart" (click)="closeMenu()" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 576 512"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+                Cart
+              </a>
+              <a routerLink="/profile" (click)="closeMenu()" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                My Profile
+              </a>
+              @if (isAdmin()) {
+                <a routerLink="/admin" (click)="closeMenu()" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-white/5 transition-colors">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  Admin Panel
+                </a>
+              }
+              <div class="border-t my-1" style="border-color: rgba(45,212,191,0.1);"></div>
+              <button (click)="logout()" class="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/5 transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                Sign out
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/login" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">Sign in</a>
+      }
+    </div>
+  </nav>
+</header>

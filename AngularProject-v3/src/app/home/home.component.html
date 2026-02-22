@@ -1,0 +1,417 @@
+<main class="flex" style="min-height: 100vh;">
+  <!-- Promo Sidebar — sticky viewport panel, scrolls internally -->
+  <aside
+    class="flex-shrink-0 transition-all duration-500 ease-in-out"
+    [style.width]="sidebarOpen() ? '270px' : '0px'"
+    style="overflow: hidden; position: sticky; top: 0; height: 100vh; align-self: flex-start;"
+  >
+    <div id="sidebarScroll" class="w-[270px] h-full flex flex-col gap-2" style="background: linear-gradient(180deg, #091525 0%, #060c1a 100%); border-right: 1px solid rgba(45,212,191,0.12); padding: 10px; overflow-y: auto; height: 100vh; scroll-behavior: smooth;">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between px-1 pt-2 pb-1">
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--teal-400);">🔥 Trending Now</span>
+        <div class="flex gap-1">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: #ef4444;"></span>
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: #fbbf24; animation-delay:0.3s;"></span>
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: #2dd4bf; animation-delay:0.6s;"></span>
+        </div>
+      </div>
+
+      <!-- Tech Video Preview -->
+      <a href="https://www.youtube.com/results?search_query=top+tech+gadgets+2025" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden" style="border:1px solid rgba(45,212,191,0.15); text-decoration:none;">
+        <div class="relative" style="padding-bottom:42%; background:#0f172a; overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" alt="Tech 2025" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0.7;" />
+          <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,0.1),rgba(0,0,0,0.5));"></div>
+          <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+            <div style="width:44px;height:44px;background:rgba(220,38,38,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(220,38,38,0.5);border:2px solid rgba(255,255,255,0.3);">
+              <svg style="width:18px;height:18px;margin-left:3px;" fill="white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="px-3 py-2" style="background:rgba(45,212,191,0.05);">
+          <p class="text-xs font-semibold text-white">🎬 Top Tech of 2025</p>
+          <p class="text-xs text-slate-500 mt-0.5">Click to watch on YouTube →</p>
+        </div>
+      </a>
+
+      <!-- Flash Deal -->
+      <div class="rounded-xl p-2" style="background:linear-gradient(135deg,rgba(251,191,36,0.12),rgba(245,158,11,0.05));border:1px solid rgba(251,191,36,0.2);">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider" style="color:var(--gold-400);">⚡ Flash Deal</p>
+            <p class="text-white text-sm font-bold mt-0.5">Up to 40% OFF</p>
+            <p class="text-slate-400 text-xs mt-0.5">Electronics this week</p>
+          </div>
+          <span class="text-2xl">🔥</span>
+        </div>
+        <a href="#products" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(251,191,36,0.2);color:var(--gold-400);border:1px solid rgba(251,191,36,0.35);">Shop Now →</a>
+      </div>
+
+      <!-- New Arrivals -->
+      <div class="rounded-xl p-2" style="background:linear-gradient(135deg,rgba(45,212,191,0.1),rgba(20,184,166,0.03));border:1px solid rgba(45,212,191,0.18);">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider" style="color:var(--teal-400);">✨ New Arrivals</p>
+            <p class="text-white text-sm font-bold mt-0.5">Spring Collection</p>
+            <p class="text-slate-400 text-xs mt-0.5">Fashion &amp; accessories</p>
+          </div>
+          <span class="text-2xl">👗</span>
+        </div>
+        <a href="#products" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(45,212,191,0.15);color:var(--teal-400);border:1px solid rgba(45,212,191,0.28);">Explore →</a>
+      </div>
+
+      <!-- Free Shipping Banner -->
+      <div class="rounded-xl p-2" style="background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(79,70,229,0.05));border:1px solid rgba(99,102,241,0.2);">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">🚚</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider" style="color:#a5b4fc;">Free Shipping</p>
+            <p class="text-white text-sm font-bold mt-0.5">Orders over $50</p>
+            <p class="text-slate-400 text-xs mt-0.5">Delivered in 2–5 days</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secure Payment -->
+      <div class="rounded-xl p-2" style="background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(16,185,129,0.03));border:1px solid rgba(34,197,94,0.18);">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">🔒</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider" style="color:#6ee7b7;">Secure Payment</p>
+            <p class="text-white text-sm font-bold mt-0.5">100% Protected</p>
+            <p class="text-slate-400 text-xs mt-0.5">Visa • Mastercard • PayPal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Categories Quick Links -->
+      <div class="rounded-xl p-3" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <p class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color:#475569;">🗂 Browse Categories</p>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#products" class="flex flex-col items-center gap-1 p-2 rounded-lg text-center transition-colors" style="background:rgba(45,212,191,0.07);border:1px solid rgba(45,212,191,0.12);">
+            <span class="text-lg">⚡</span>
+            <span class="text-xs text-slate-300">Electronics</span>
+          </a>
+          <a href="#products" class="flex flex-col items-center gap-1 p-2 rounded-lg text-center transition-colors" style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.12);">
+            <span class="text-lg">👗</span>
+            <span class="text-xs text-slate-300">Fashion</span>
+          </a>
+          <a href="#products" class="flex flex-col items-center gap-1 p-2 rounded-lg text-center transition-colors" style="background:rgba(244,114,182,0.07);border:1px solid rgba(244,114,182,0.12);">
+            <span class="text-lg">💍</span>
+            <span class="text-xs text-slate-300">Jewelry</span>
+          </a>
+          <a href="#products" class="flex flex-col items-center gap-1 p-2 rounded-lg text-center transition-colors" style="background:rgba(99,102,241,0.07);border:1px solid rgba(99,102,241,0.12);">
+            <span class="text-lg">🏠</span>
+            <span class="text-xs text-slate-300">Home</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Customer Reviews Teaser -->
+      <div class="rounded-xl p-3" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <p class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color:#475569;">⭐ Customer Reviews</p>
+        <div class="space-y-2.5">
+          <div class="flex items-start gap-2">
+            <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold text-white" style="background: #0d9488;">S</div>
+            <div>
+              <div class="flex gap-0.5 mb-0.5">
+                @for (s of [1,2,3,4,5]; track s) { <span style="color:#fbbf24;font-size:10px;">★</span> }
+              </div>
+              <p class="text-xs text-slate-400">"Great quality products!"</p>
+              <p class="text-xs text-slate-600 mt-0.5">— Sara M.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold text-white" style="background: #7c3aed;">K</div>
+            <div>
+              <div class="flex gap-0.5 mb-0.5">
+                @for (s of [1,2,3,4,5]; track s) { <span style="color:#fbbf24;font-size:10px;">★</span> }
+              </div>
+              <p class="text-xs text-slate-400">"Fast delivery, love it!"</p>
+              <p class="text-xs text-slate-600 mt-0.5">— Karim L.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Stats -->
+      <div class="rounded-xl p-3" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+        <p class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color:#475569;">📊 Today's Stats</p>
+        <div class="space-y-2">
+          @for (stat of sidebarStats; track stat.label) {
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-500">{{ stat.label }}</span>
+              <span class="text-xs font-bold" [style.color]="stat.color">{{ stat.value }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="rounded-xl p-3" style="background:linear-gradient(135deg,rgba(45,212,191,0.08),rgba(13,148,136,0.03));border:1px solid rgba(45,212,191,0.15);">
+        <p class="text-xs font-bold uppercase tracking-wider" style="color:var(--teal-400);">📬 Newsletter</p>
+        <p class="text-xs text-slate-400 mt-1 mb-2">Get deals & new arrivals first.</p>
+        <div class="flex gap-1.5">
+          <input type="email" placeholder="your@email.com" class="flex-1 rounded-lg px-2 py-1.5 text-xs" style="background:rgba(255,255,255,0.06);border:1px solid rgba(45,212,191,0.2);color:#e2e8f0;outline:none;" />
+          <button class="px-2.5 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--teal-600);color:white;">Go</button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Toggle Tab — fixed so always visible without scrolling -->
+  <button
+    (click)="toggleSidebar()"
+    style="position:fixed; top:50%; transform:translateY(-50%); z-index:100; width:18px; height:56px; background:linear-gradient(180deg,#14b8a6,#0d9488); color:white; border:none; cursor:pointer; border-radius:0 8px 8px 0; display:flex; align-items:center; justify-content:center; box-shadow:3px 0 16px rgba(45,212,191,0.35); transition: left 0.5s ease;"
+    [style.left]="sidebarOpen() ? '270px' : '0px'"
+    [attr.title]="sidebarOpen() ? 'Hide sidebar' : 'Show sidebar'"
+  >
+    <svg style="width:10px;height:10px;transition:transform 0.5s;" [style.transform]="sidebarOpen() ? 'rotate(180deg)' : 'rotate(0deg)'" fill="none" viewBox="0 0 6 10">
+      <path stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+    </svg>
+  </button>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0 overflow-x-hidden">
+
+<!-- Hero -->
+  <section class="relative overflow-hidden" style="background: radial-gradient(ellipse at 20% 60%, rgba(13,148,136,0.12) 0%, transparent 50%), radial-gradient(ellipse at 80% 10%, rgba(251,191,36,0.06) 0%, transparent 50%), var(--navy-950); padding-left: 20px;">
+    <div class="max-w-screen-xl mx-auto px-6 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div class="animate-fade-in-up">
+        <p class="section-label mb-3">NEW ARRIVALS 2025</p>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-4">
+          Shop Premium<br/>
+          <em class="not-italic" style="color: var(--teal-400);">Tech & Style</em>
+        </h1>
+        <p class="text-slate-400 text-lg mb-8 max-w-md">Curated electronics, fashion, and accessories — delivered worldwide.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#products" class="btn-gold px-6 py-3 rounded-xl font-medium">Shop Now</a>
+          <a routerLink="/favorites" class="px-6 py-3 rounded-xl font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-colors" style="background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2);">
+            <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Favorites
+            @if (favCount > 0) { <span class="text-xs font-bold px-1.5 py-0.5 rounded-full text-white" style="background: #ef4444;">{{ favCount }}</span> }
+          </a>
+        </div>
+        <div class="flex items-center gap-6 mt-10">
+          @for (stat of [['20+', 'Products'], ['4.9★', 'Rating'], ['50+', 'Countries']]; track stat[0]) {
+            <div>
+              <div class="font-display text-xl text-white">{{ stat[0] }}</div>
+              <div class="text-xs text-slate-500">{{ stat[1] }}</div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="animate-fade-in-up delay-200">
+        <div class="relative rounded-2xl overflow-hidden" style="background: linear-gradient(135deg, var(--navy-800) 0%, #0a1628 100%); border: 1px solid rgba(45,212,191,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+          <div class="relative overflow-hidden" style="height: 320px;">
+            @if ((productOffers$ | async); as offers) {
+              @if (offers.length) {
+                @for (productOffer of offers; track productOffer.id; let i = $index) {
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center p-6 transition-all duration-700"
+                    [style.opacity]="i === activeSlide() ? '1' : '0'"
+                    [style.transform]="i === activeSlide() ? 'scale(1)' : 'scale(0.96)'"
+                    [style.pointer-events]="i === activeSlide() ? 'auto' : 'none'"
+                  >
+                    <!-- Product image — fills top 70%, object-cover like product cards -->
+                    <div style="height: 220px; width: 100%; overflow: hidden; position: relative;">
+                      <img
+                        [src]="productOffer.urlImg"
+                        [alt]="productOffer.name"
+                        style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+                        (error)="$any($event.target).src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=85'"
+                      />
+                      <!-- Gradient overlay at bottom for text legibility -->
+                      <div style="position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top, rgba(10,18,40,1), transparent);"></div>
+                    </div>
+                    <!-- Product info -->
+                    <div class="text-center px-5 py-3">
+                      <p class="text-white font-semibold text-sm line-clamp-1">{{ productOffer.name }}</p>
+                      <div class="flex items-center justify-center gap-3 mt-1">
+                        <p class="font-display text-xl font-bold" style="color: var(--teal-400);">{{ productOffer.price | currency }}</p>
+                        @if (productOffer.previousPrice) {
+                          <p class="text-sm text-slate-500 line-through">{{ productOffer.previousPrice | currency }}</p>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
+
+                <!-- Slide dots -->
+                <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+                  @for (offer of offers; track offer.id; let i = $index) {
+                    <button type="button" (click)="activeSlide.set(i)" class="rounded-full transition-all duration-300"
+                      [style]="i === activeSlide() ? 'width:20px;height:6px;background:var(--teal-400);' : 'width:6px;height:6px;background:rgba(255,255,255,0.25);'">
+                    </button>
+                  }
+                </div>
+              }
+            } @else {
+              <div class="flex items-center justify-center h-full">
+                <div class="text-center">
+                  <div class="w-12 h-12 rounded-full animate-spin mx-auto mb-3" style="border: 2px solid rgba(45,212,191,0.2); border-top-color: var(--teal-400);"></div>
+                  <p class="text-slate-500 text-sm">Loading offers...</p>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Nav arrows — positioned on the image area, not the dots area -->
+          <button type="button" (click)="prevSlide()" class="z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all" style="position:absolute; left:10px; top:110px; background: rgba(15,23,42,0.75); border: 1px solid rgba(45,212,191,0.3); backdrop-filter: blur(4px);">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/></svg>
+          </button>
+          <button type="button" (click)="nextSlide()" class="z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all" style="position:absolute; right:10px; top:110px; background: rgba(15,23,42,0.75); border: 1px solid rgba(45,212,191,0.3); backdrop-filter: blur(4px);">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters Bar -->
+  <section id="products" class="max-w-screen-xl mx-auto px-6 pt-10" style="padding-left: max(24px, 26px);">
+    <div class="flex items-baseline gap-3 mb-6">
+      <p class="section-label">CATALOG</p>
+      <h2 class="font-display text-3xl text-white">Featured Products</h2>
+    </div>
+
+    <!-- Search + Filters -->
+    <div class="card-dark rounded-2xl p-4 mb-6 flex flex-col gap-3">
+      <!-- Row 1: Search -->
+      <div class="relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input
+          type="text"
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)"
+          placeholder="Search products by name or description..."
+          class="input-dark w-full rounded-xl pl-10 pr-4 py-2.5 text-sm"
+        />
+      </div>
+
+      <!-- Row 2: Category + Sort + Price -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <!-- Category -->
+        <select
+          [value]="selectedCategory()"
+          (change)="onCategoryChange($any($event.target).value)"
+          class="input-dark rounded-xl px-3 py-2.5 text-sm">
+          <option value="">All Categories</option>
+          @for (cat of categories; track cat.id) {
+            <option [value]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
+          }
+        </select>
+
+        <!-- Sort -->
+        <select
+          [value]="sortBy()"
+          (change)="onSortChange($any($event.target).value)"
+          class="input-dark rounded-xl px-3 py-2.5 text-sm">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="alpha-asc">A → Z</option>
+          <option value="alpha-desc">Z → A</option>
+        </select>
+
+        <!-- Price Min -->
+        <input
+          type="number"
+          [value]="priceMin() ?? ''"
+          (input)="onPriceMinChange($any($event.target).value)"
+          placeholder="Min price ($)"
+          class="input-dark rounded-xl px-3 py-2.5 text-sm"
+          min="0"
+        />
+
+        <!-- Price Max -->
+        <input
+          type="number"
+          [value]="priceMax() ?? ''"
+          (input)="onPriceMaxChange($any($event.target).value)"
+          placeholder="Max price ($)"
+          class="input-dark rounded-xl px-3 py-2.5 text-sm"
+          min="0"
+        />
+      </div>
+
+      <!-- Active filters summary row -->
+      @if (hasActiveFilters) {
+        <div class="flex items-center justify-between pt-1 border-t" style="border-color: rgba(45,212,191,0.1);">
+          <span class="text-xs text-slate-500">{{ filteredProducts().length }} result{{ filteredProducts().length !== 1 ? 's' : '' }} found</span>
+          <button (click)="clearFilters()" class="text-xs font-medium transition-colors hover:underline" style="color: var(--teal-400);">
+            ✕ Clear filters
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      @if (filteredProducts().length === 0) {
+        <div class="col-span-full text-center py-16">
+          <div class="text-4xl mb-3">🔍</div>
+          <p class="text-white font-display text-lg">No products found</p>
+          <p class="text-slate-500 text-sm mt-1">Try adjusting your filters</p>
+          <button (click)="clearFilters()" class="btn-primary px-5 py-2 rounded-lg text-sm font-medium mt-4">Clear Filters</button>
+        </div>
+      } @else {
+        @for (product of pagedProducts(); track product.id) {
+          <app-home-product [product]="product" [isFavorite]="isFavorite(product.id)" (favoriteToggle)="toggleFavorite(product.id, $event)" (addToCartClick)="addToCart(product, $event)" />
+        }
+      }
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages() > 1) {
+      <div class="flex items-center justify-between py-8">
+        <!-- Page info -->
+        <p class="text-xs text-slate-500">
+          Showing {{ (currentPage() - 1) * pageSize + 1 }}–{{ currentPage() * pageSize > filteredProducts().length ? filteredProducts().length : currentPage() * pageSize }} of {{ filteredProducts().length }} products
+        </p>
+
+        <!-- Page controls -->
+        <div class="flex items-center gap-1">
+          <!-- Prev -->
+          <button
+            (click)="prevPage()"
+            [disabled]="currentPage() === 1"
+            class="w-8 h-8 rounded-lg flex items-center justify-center transition-all text-sm"
+            [style]="currentPage() === 1 ? 'background:rgba(255,255,255,0.03);color:#334155;cursor:not-allowed;border:1px solid rgba(255,255,255,0.06);' : 'background:rgba(45,212,191,0.08);color:var(--teal-400);border:1px solid rgba(45,212,191,0.2);cursor:pointer;'"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/></svg>
+          </button>
+
+          <!-- Page numbers -->
+          @for (page of pageNumbers(); track $index) {
+            @if (page === '...') {
+              <span class="w-8 h-8 flex items-center justify-center text-slate-500 text-xs">…</span>
+            } @else {
+              <button
+                (click)="goToPage(page)"
+                class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-semibold transition-all"
+                [style]="page === currentPage()
+                  ? 'background:var(--teal-500);color:white;border:1px solid var(--teal-400);'
+                  : 'background:rgba(255,255,255,0.04);color:#94a3b8;border:1px solid rgba(255,255,255,0.08);cursor:pointer;'"
+              >{{ page }}</button>
+            }
+          }
+
+          <!-- Next -->
+          <button
+            (click)="nextPage()"
+            [disabled]="currentPage() === totalPages()"
+            class="w-8 h-8 rounded-lg flex items-center justify-center transition-all text-sm"
+            [style]="currentPage() === totalPages() ? 'background:rgba(255,255,255,0.03);color:#334155;cursor:not-allowed;border:1px solid rgba(255,255,255,0.06);' : 'background:rgba(45,212,191,0.08);color:var(--teal-400);border:1px solid rgba(45,212,191,0.2);cursor:pointer;'"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg>
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="pb-12"></div>
+    }
+  </section>
+  </div>
+</main>

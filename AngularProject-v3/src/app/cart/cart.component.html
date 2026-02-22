@@ -1,0 +1,54 @@
+<main class="min-h-screen py-10" style="background: var(--navy-950);">
+  <section class="max-w-screen-xl mx-auto px-6">
+    <div class="flex items-baseline gap-3 mb-8">
+      <p class="section-label">Your</p>
+      <h2 class="font-display text-3xl text-white">Shopping Cart</h2>
+    </div>
+
+    <div class="lg:flex lg:gap-8">
+      <div class="flex-1">
+        <div class="space-y-4">
+          @if (cartProducts.length == 0) {
+            <div class="text-center py-20 card-dark rounded-2xl">
+              <div class="text-5xl mb-4">🛒</div>
+              <h3 class="font-display text-xl text-white mb-2">Your cart is empty</h3>
+              <p class="text-slate-500 text-sm mb-6">Looks like you haven't added any products yet...</p>
+              <a routerLink="/" class="btn-primary px-6 py-2.5 rounded-lg text-sm font-medium inline-block">Continue Shopping →</a>
+            </div>
+          } @else {
+            @for (cartProduct of cartProducts; track $index) {
+              <app-cart-product (updateCartEvent)="updateCart()" [cartProduct]="cartProduct" />
+            }
+          }
+        </div>
+      </div>
+
+      @if (cartProducts.length > 0) {
+        <div class="lg:w-80 mt-6 lg:mt-0">
+          <div class="card-dark rounded-2xl p-6 sticky top-20">
+            <h3 class="font-display text-lg text-white mb-4">Order Summary</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between text-slate-400">
+                <span>Subtotal</span>
+                <span>{{ total | currency }}</span>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Shipping</span>
+                <span style="color: var(--teal-400);">Free</span>
+              </div>
+              <div class="h-px my-2" style="background: rgba(45,212,191,0.1);"></div>
+              <div class="flex justify-between font-semibold text-white">
+                <span>Total</span>
+                <span class="font-display text-lg" style="color: var(--teal-400);">{{ total | currency }}</span>
+              </div>
+            </div>
+            <a routerLink="/checkout" class="btn-gold w-full py-3 rounded-xl font-medium text-sm mt-5 flex items-center justify-center gap-2">
+              Proceed to Checkout
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</main>

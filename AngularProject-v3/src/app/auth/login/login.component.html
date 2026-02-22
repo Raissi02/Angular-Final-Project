@@ -1,0 +1,218 @@
+<div class="min-h-screen flex items-center justify-center p-4" style="background: radial-gradient(ellipse at 30% 70%, rgba(13,148,136,0.08) 0%, transparent 50%), radial-gradient(ellipse at 70% 20%, rgba(251,191,36,0.05) 0%, transparent 50%), #060b18;">
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <span class="text-3xl" style="font-family: 'DM Serif Display', serif; color: #2dd4bf;">Shop</span>
+      <span class="text-3xl text-white" style="font-family: 'DM Serif Display', serif;">Verse</span>
+      <p class="text-xs text-[#2dd4bf] uppercase tracking-wider mt-2">Premium E-Commerce</p>
+    </div>
+
+    <div style="background: #111c35; border: 1px solid rgba(45,212,191,0.2); border-radius: 16px; padding: 32px;">
+      <h2 style="color:white; font-size:24px; margin-bottom:6px; font-family:'DM Serif Display',serif;">Welcome back</h2>
+      <p style="color:#94a3b8; font-size:14px; margin-bottom:24px;">Sign in to continue shopping</p>
+
+      <!-- Social Login Buttons -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+        <button
+          (click)="openGoogleModal()"
+          type="button"
+          [disabled]="socialLoading !== null || loading"
+          style="padding:10px 8px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:white; font-size:13px; font-weight:500; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:background 0.2s; white-space:nowrap;"
+          onmouseenter="this.style.background='rgba(255,255,255,0.08)'" onmouseleave="this.style.background='rgba(255,255,255,0.04)'"
+        >
+          @if (socialLoading === 'google') {
+            <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="4" fill="none" stroke-opacity="0.25"/><path d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" fill="currentColor"/></svg>
+          } @else {
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+          }
+          <span>Sign in with Google</span>
+        </button>
+        <button
+          (click)="socialLogin('apple')"
+          type="button"
+          [disabled]="socialLoading !== null || loading"
+          style="padding:10px 8px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:white; font-size:13px; font-weight:500; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:background 0.2s; white-space:nowrap;"
+          onmouseenter="this.style.background='rgba(255,255,255,0.08)'" onmouseleave="this.style.background='rgba(255,255,255,0.04)'"
+        >
+          @if (socialLoading === 'apple') {
+            <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="4" fill="none" stroke-opacity="0.25"/><path d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" fill="currentColor"/></svg>
+          } @else {
+            <svg width="18" height="18" viewBox="0 0 814 1000" fill="white"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-43.4-150.3-107.9L74.1 741.4C57.8 707.5 50 672.7 50 641.9c0-89.3 67.1-208.9 192.5-208.9 52.5 0 95.9 24.6 129.9 24.6 31.7 0 81.2-26.3 144.4-26.3 41.4 0 112.4 9.7 169.7 73.4zm-194.3-272.5c31.7-38.4 54.6-92.3 54.6-146.2 0-7.5-1.3-15.1-2.6-22.7C598.5 11.3 525.3 33.6 489.3 67.5c-29.1 28.9-55.8 81.8-55.8 133.7 0 8.3.6 16.7 1.3 19.3 3.2.6 8.3 1.3 13.5 1.3 29.1 0 97.2-17.9 144.5-72.4z"/></svg>
+          }
+          <span>Sign in with Apple</span>
+        </button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+        <div style="flex:1; height:1px; background:rgba(45,212,191,0.15);"></div>
+        <span style="color:#64748b; font-size:12px;">or sign in with email</span>
+        <div style="flex:1; height:1px; background:rgba(45,212,191,0.15);"></div>
+      </div>
+
+      <!-- Error -->
+      @if (error) {
+        <div style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; padding:12px; border-radius:8px; margin-bottom:16px; font-size:14px;">
+          {{ error }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div style="margin-bottom:16px;">
+          <label style="display:block; color:#94a3b8; font-size:13px; margin-bottom:6px;">Email address</label>
+          <input
+            type="email" formControlName="email" placeholder="you@example.com"
+            style="width:100%; background:#0d1527; border:1px solid rgba(45,212,191,0.2); border-radius:8px; padding:12px 16px; color:white; font-size:14px; outline:none; box-sizing:border-box;"
+            [style.borderColor]="emailCtrl?.touched && emailCtrl?.invalid ? '#ef4444' : ''"
+          />
+          @if (emailCtrl?.touched && emailCtrl?.invalid) {
+            <p style="color:#ef4444; font-size:12px; margin-top:4px;">
+              @if (emailCtrl?.errors?.['required']) { Email is required. }
+              @else if (emailCtrl?.errors?.['email']) { Please enter a valid email. }
+            </p>
+          }
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <label style="display:block; color:#94a3b8; font-size:13px; margin-bottom:6px;">Password</label>
+          <div style="position:relative;">
+            <input
+              [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="••••••••"
+              style="width:100%; background:#0d1527; border:1px solid rgba(45,212,191,0.2); border-radius:8px; padding:12px 48px 12px 16px; color:white; font-size:14px; outline:none; box-sizing:border-box;"
+              [style.borderColor]="passwordCtrl?.touched && passwordCtrl?.invalid ? '#ef4444' : ''"
+            />
+            <button type="button" (click)="togglePassword()" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#64748b; cursor:pointer; z-index:10; display:flex; align-items:center;">
+              @if (showPassword) {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+              } @else {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              }
+            </button>
+          </div>
+          @if (passwordCtrl?.touched && passwordCtrl?.invalid) {
+            <p style="color:#ef4444; font-size:12px; margin-top:4px;">
+              @if (passwordCtrl?.errors?.['required']) { Password is required. }
+              @else if (passwordCtrl?.errors?.['minlength']) { Minimum 6 characters. }
+            </p>
+          }
+        </div>
+
+        <button type="submit" [disabled]="loading || socialLoading !== null"
+          style="width:100%; background:linear-gradient(135deg,#14b8a6,#0d9488); color:white; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:500; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;"
+          [style.opacity]="loading ? '0.6' : '1'"
+        >
+          @if (loading) {
+            <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="4" fill="none" stroke-opacity="0.25"/><path d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" fill="currentColor"/></svg>
+            <span>Signing in...</span>
+          } @else {
+            <span>Sign in</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          }
+        </button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:12px; margin:20px 0 16px;">
+        <div style="flex:1; height:1px; background:rgba(45,212,191,0.15);"></div>
+        <span style="color:#64748b; font-size:12px;">or try a demo</span>
+        <div style="flex:1; height:1px; background:rgba(45,212,191,0.15);"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <button (click)="demoLogin('user')" type="button" [disabled]="loading || socialLoading !== null"
+          style="padding:11px 8px; border-radius:8px; border:1.5px solid rgba(45,212,191,0.35); background:rgba(45,212,191,0.08); color:#2dd4bf; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; letter-spacing:0.3px;"
+          onmouseenter="this.style.background='rgba(45,212,191,0.15)'" onmouseleave="this.style.background='rgba(45,212,191,0.08)'"
+        >
+          👤 Demo User
+        </button>
+        <button (click)="demoLogin('admin')" type="button" [disabled]="loading || socialLoading !== null"
+          style="padding:11px 8px; border-radius:8px; border:1.5px solid rgba(251,191,36,0.35); background:rgba(251,191,36,0.08); color:#fbbf24; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; letter-spacing:0.3px;"
+          onmouseenter="this.style.background='rgba(251,191,36,0.15)'" onmouseleave="this.style.background='rgba(251,191,36,0.08)'"
+        >
+          ⚙️ Demo Admin
+        </button>
+      </div>
+
+      <p style="text-align:center; color:#64748b; font-size:14px; margin-top:24px;">
+        Don't have an account?
+        <a routerLink="/register" style="color:#2dd4bf; text-decoration:none; font-weight:500;">Create one →</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Google Account Chooser Modal -->
+@if (showGoogleModal) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    style="background:rgba(0,0,0,0.7); backdrop-filter:blur(4px);"
+    (click)="closeGoogleModal()"
+  >
+    <div
+      (click)="$event.stopPropagation()"
+      style="background:#202124; border-radius:28px; width:100%; max-width:440px; overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,0.8); border:1px solid rgba(255,255,255,0.08);"
+    >
+      <!-- Modal Header -->
+      <div style="padding:36px 40px 24px; text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 24 24" style="margin:0 auto 20px;">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <h2 style="color:white; font-size:22px; font-weight:400; margin:0;">Choose an account</h2>
+        <p style="color:#9aa0a6; font-size:14px; margin-top:6px;">to continue to ShopVerse</p>
+      </div>
+
+      <!-- Divider -->
+      <div style="height:1px; background:rgba(255,255,255,0.08);"></div>
+
+      <!-- Saved Account -->
+      @for (account of googleAccounts; track account.email) {
+        <button
+          (click)="selectGoogleAccount(account)"
+          style="width:100%; display:flex; align-items:center; gap:16px; padding:16px 24px; background:transparent; border:none; cursor:pointer; text-align:left; transition:background 0.15s;"
+          onmouseenter="this.style.background='rgba(255,255,255,0.06)'" onmouseleave="this.style.background='transparent'"
+        >
+          <div style="width:40px; height:40px; border-radius:50%; overflow:hidden; flex-shrink:0; background:linear-gradient(135deg,#4285F4,#34A853); display:flex; align-items:center; justify-content:center; font-weight:600; color:white; font-size:16px;">
+            {{ account.name.charAt(0).toUpperCase() }}
+          </div>
+          <div style="flex:1; min-width:0;">
+            <p style="color:white; font-size:15px; font-weight:400; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ account.name }}</p>
+            <p style="color:#9aa0a6; font-size:13px; margin:2px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ account.email }}</p>
+          </div>
+          @if (account.status === 'signed_out') {
+            <span style="color:#9aa0a6; font-size:11px; flex-shrink:0; padding:3px 8px; border:1px solid rgba(154,160,166,0.3); border-radius:12px;">Signed out</span>
+          }
+        </button>
+        <div style="height:1px; background:rgba(255,255,255,0.06); margin:0 24px;"></div>
+      }
+
+      <!-- Use another account -->
+      <button
+        (click)="socialLogin('google')"
+        style="width:100%; display:flex; align-items:center; gap:16px; padding:16px 24px; background:transparent; border:none; cursor:pointer; transition:background 0.15s;"
+        onmouseenter="this.style.background='rgba(255,255,255,0.06)'" onmouseleave="this.style.background='transparent'"
+      >
+        <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        </div>
+        <span style="color:#9aa0a6; font-size:15px;">Use another account</span>
+      </button>
+
+      <!-- Footer -->
+      <div style="height:1px; background:rgba(255,255,255,0.08); margin-top:4px;"></div>
+      <div style="padding:16px 24px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:16px;">
+          <a href="#" style="color:#8ab4f8; font-size:12px; text-decoration:none;" (click)="$event.preventDefault()">Help</a>
+          <a href="#" style="color:#8ab4f8; font-size:12px; text-decoration:none;" (click)="$event.preventDefault()">Privacy</a>
+          <a href="#" style="color:#8ab4f8; font-size:12px; text-decoration:none;" (click)="$event.preventDefault()">Terms</a>
+        </div>
+        <button (click)="closeGoogleModal()" style="background:transparent; border:none; color:#8ab4f8; font-size:12px; cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+}
